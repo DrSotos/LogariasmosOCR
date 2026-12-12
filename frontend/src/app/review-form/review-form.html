@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="send()" autocomplete="off">
+  @if (suggestion()) { <p role="status">Ελέγξτε τα στοιχεία με βάση τον λογαριασμό.</p> }
+  <!-- Text inputs keep initial zeroes intact while inputmode selects a mobile keypad. -->
+  <fieldset [disabled]="disabled()">
+    @for (field of fields; track field.key) {
+      @let control = form.controls[field.key];
+      @let invalid = control.invalid && (!!suggestion() || control.touched);
+      <div [class]="field.key">
+        <label [for]="field.key">{{ field.label }}</label>
+        <input pInputText [id]="field.key" [formControlName]="field.key"
+          [placeholder]="field.hint" [invalid]="invalid" required
+          [attr.inputmode]="field.key === 'postal_code' || field.key === 'supply_number' ? 'numeric' : 'text'"
+          [attr.aria-invalid]="invalid" [attr.aria-describedby]="invalid ? field.key + '-error' : null" />
+        @if (invalid) {
+          <small [id]="field.key + '-error'" role="alert">
+            @if (control.hasError('maxlength')) { Έως 150 χαρακτήρες. }
+            @else if (!control.value.trim()) { Συμπληρώστε το πεδίο. }
+            @else { Ελέγξτε τη μορφή ({{ field.hint }}). }
+          </small>
+        }
+      </div>
+    }
+  </fieldset>
+  <button pButton type="submit" [loading]="submitting()" [disabled]="disabled()">
+    <span pButtonLabel>{{ submitting() ? 'Υποβολή…' : 'Υποβολή στοιχείων' }}</span>
+    @if (!submitting()) {
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+    }
+  </button>
+</form>

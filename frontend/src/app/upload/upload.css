@@ -1,0 +1,53 @@
+:host { display: flex; flex-direction: column; gap: 20px; flex: 1 }
+.drop {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 12px;
+  border: 1.5px dashed #7db8ac;
+  border-radius: 14px;
+  background: var(--tint);
+  transition: background .2s;
+}
+.over { background: var(--highlight) }
+strong { font-size: 1.07rem; overflow-wrap: anywhere; max-width: 100%; margin-top: 6px }
+.filename {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.notice strong { font-size: inherit }
+p { font-size: .865rem }
+p-fileupload, p-button { max-width: 100%; margin-top: 10px }
+p-progressbar { width: 80% }
+.notice { display: flex; gap: 10px; align-items: flex-start }
+.notice svg { flex: none; color: var(--accent) }
+/* Compact the picker above the form on phones. */
+@media (width < 46rem) {
+  :host { gap: 14px }
+  .drop {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 14px 8px;
+    text-align: left;
+  }
+  .drop > svg { grid-row: 1 / 3; width: clamp(48px, 16vw, 88px); height: auto }
+  .drop > strong { margin: 0; font-size: 1rem }
+  .drop > p { font-size: .82rem }
+  p-fileupload, p-button, p-progressbar { grid-column: 1 / -1; justify-self: center }
+}
+@media (30rem <= width < 46rem) {
+  .drop { padding: 16px; column-gap: 18px }
+  .drop > svg { grid-row: 1 / 4 }
+  p-fileupload, p-button, p-progressbar { grid-column: 2; justify-self: start }
+}
+@media (height < 32rem) and (width >= 46rem) {
+  .drop > svg { height: 84px }
+  .drop { padding-block: 16px; gap: 6px }
+}

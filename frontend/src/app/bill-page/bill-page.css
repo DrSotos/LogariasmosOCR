@@ -1,0 +1,50 @@
+.wrap { width: min(1060px, 100% - clamp(24px, 6vw, 80px)); margin-inline: auto }
+header { background: var(--panel); border-bottom: 1px solid var(--border) }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px }
+strong { font-size: 1.24rem; letter-spacing: -.05em }
+strong span { color: var(--accent) }
+.theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme:hover { background: var(--highlight) }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+main { padding-block: clamp(26px, 5vh, 68px) 48px }
+h1 { font-size: clamp(1.42rem, 1rem + 2vw, 2.25rem); line-height: 1.25; letter-spacing: -.045em; margin-bottom: 8px }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: 30px;
+}
+section {
+  min-width: 0;
+  background: var(--panel);
+  border-radius: 20px;
+  padding: clamp(14px, 2.5vw, 32px);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px #164c4c06, 0 1px 2px #164c4c05;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.success { margin-top: 24px }
+@media (width < 46rem), (height < 32rem) {
+  .bar { min-height: 64px }
+  main { padding-block: 20px 28px }
+  .workspace { margin-top: 18px }
+  section { gap: 16px; border-radius: 16px }
+}
+@media (width < 46rem) {
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  .wrap { max-width: 40rem }
+  strong { font-size: 1.1rem }
+  main > p { font-size: .94rem }
+}

@@ -1,0 +1,50 @@
+<div class="drop" [class.over]="dragging() && !disabled()"
+     (dragover)="$event.preventDefault(); dragging.set(true)" (dragleave)="dragging.set(false)" (drop)="drop($event)">
+  <!-- The bill motif is decorative so the picker retains its accessible label. -->
+  <svg width="154" height="128" viewBox="0 0 154 128" aria-hidden="true">
+    <circle cx="77" cy="65" r="60" fill="var(--highlight)"/>
+    <g fill="#79c9b0">
+      <path d="M22 14l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM129 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+      <circle cx="12" cy="82" r="3"/><circle cx="142" cy="59" r="2"/>
+    </g>
+    <g stroke="#175451" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="41" y="16" width="68" height="92" rx="8" fill="#77d2b6" transform="rotate(-12 75 62)"/>
+      <path fill="white" d="M54 10h39l19 19v70q0 7-7 7H54q-7 0-7-7V17q0-7 7-7Z"/>
+      <path fill="#adf1d8" d="M93 10v14q0 5 5 5h14"/>
+      <path fill="#fbd766" d="M74 23 59 43h10l-2 12 16-21H72z"/>
+      <path d="M60 66h38M60 76h22M60 86h15" stroke="#90acac" stroke-width="4"/>
+      <circle cx="107" cy="93" r="22" fill="#006b5c" stroke="#006b5c"/>
+      <path d="M107 103V83m-8 8 8-8 8 8" stroke="white" stroke-width="3.5"/>
+    </g>
+  </svg>
+  @if (file(); as current) {
+    <strong class="filename" dir="auto" [title]="current.name">{{ current.name }}</strong>
+    @if (reading()) {
+      <p role="status">Ανάγνωση λογαριασμού…</p>
+      <p-progressbar mode="indeterminate" [style]="{height: '5px'}" />
+    } @else if (error()) {
+      <p-button label="Νέα προσπάθεια" [disabled]="disabled()" (onClick)="select(current)" />
+    } @else {
+      <p role="status">Η ανάγνωση ολοκληρώθηκε.</p>
+    }
+  } @else {
+    <strong>{{ provider() ? 'Σύρετε το αρχείο εδώ' : 'Αυτόματη ανάγνωση' }}</strong>
+    <p>PDF, JPG, JPEG ή PNG · Έως&nbsp;10&nbsp;MiB</p>
+  }
+  <p-fileupload #picker mode="basic" [auto]="true" [customUpload]="true" [disabled]="disabled()"
+    accept=".pdf,.png,.jpeg,.jpg" [chooseLabel]="file() ? 'Αλλαγή αρχείου' : 'Επιλογή αρχείου'"
+    [chooseButtonProps]="{outlined: true}" (onSelect)="choose($event.files, picker)" />
+</div>
+@if (warning()) { <p-message severity="warn">{{ warning() }}</p-message> }
+@if (error()) { <p-message severity="error">{{ error() }} Μπορείτε να συμπληρώσετε τη φόρμα χειροκίνητα.</p-message> }
+<div class="notice">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/>
+  </svg>
+  @if (provider()) {
+    <p>Υπηρεσία ανάγνωσης: <strong>{{ provider() }}</strong>. Το αρχείο αποστέλλεται εκεί και δεν αποθηκεύεται στην εφαρμογή.</p>
+  } @else {
+    <p role="status">{{ setupMessage() }}</p>
+  }
+</div>

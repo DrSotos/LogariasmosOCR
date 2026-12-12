@@ -1,0 +1,45 @@
+<header>
+  <div class="wrap bar">
+    <strong>Logariasmos<span>OCR</span></strong>
+    <button type="button" class="theme" (click)="toggleTheme()"
+      aria-label="Σκοτεινή λειτουργία" [attr.aria-pressed]="dark()"
+      [title]="dark() ? 'Φωτεινή λειτουργία' : 'Σκοτεινή λειτουργία'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @if (dark()) {
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        } @else {
+          <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>
+        }
+      </svg>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Λογαριασμός ρεύματος</h1>
+  <!-- Release both the file picker and the form after confirmation. -->
+  @if (confirmation()) {
+    <section class="success" role="status">
+      <p-message severity="success">{{ confirmation() }}</p-message>
+      <p>Η δοκιμαστική υποβολή δεν δημιουργεί σύμβαση.</p>
+      <p-button (onClick)="confirmation.set('')" label="Νέος λογαριασμός" />
+    </section>
+  } @else {
+    <p>Ανεβάστε τον λογαριασμό για αυτόματη συμπλήρωση ή καταχωρίστε τα στοιχεία χειροκίνητα.</p>
+    <div class="workspace" [attr.aria-busy]="busy()">
+      <section>
+        <h2><span>1</span>Αρχείο λογαριασμού</h2>
+        <bill-upload [disabled]="busy() || !destination()" [provider]="destination()"
+          [setupMessage]="setupMessage()" [reading]="reading()" [file]="file()"
+          [error]="readError()" (selected)="extract($event)" />
+      </section>
+      <section>
+        <h2><span>2</span>Στοιχεία παροχής</h2>
+        <bill-review-form [suggestion]="suggestion()" [disabled]="busy()"
+          [submitting]="submitting()" (reviewed)="submit($event)" />
+        @if (submitError()) { <p-message severity="error">{{ submitError() }}</p-message> }
+      </section>
+    </div>
+  }
+</main>

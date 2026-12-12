@@ -1,0 +1,57 @@
+/* Serve the font locally so opening the form makes no third-party font request. */
+@import '@fontsource-variable/inter/wght.css';
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  background: #f3f7f7;
+  color: #142f39;
+  font: 1rem/1.5 'Inter Variable', sans-serif;
+  --muted: #536871;
+  --accent: #006b5c;
+  --panel: white;
+  --border: #dde7e7;
+  --tint: #f5fbf9;
+  --highlight: #dcf5ed;
+  --error: #aa311a;
+  --p-button-border-radius: 9px;
+  --p-inputtext-border-radius: 9px;
+}
+html.dark { color-scheme: dark }
+.dark body {
+  background: #0c171c;
+  color: #e8f4f4;
+  --panel: #15252c;
+  --border: #31454d;
+  --muted: #b1c6cc;
+  --accent: #69dfc3;
+  --tint: #102b2b;
+  --highlight: #204840;
+  --error: #ffa998;
+}
+h1, h2, p { margin: 0 }
+h2 { font-size: 1.15rem; display: flex; align-items: center; gap: .75rem; letter-spacing: -.025em }
+h2 span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: .92rem;
+  color: var(--accent);
+  background: var(--highlight);
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+}
+p { color: var(--muted) }
+.p-button { min-height: 44px; max-width: 100%; font-size: .93rem }
+.p-button-label { font-weight: 600 }
+.p-fileupload-basic { min-width: 0 }
+@media (width < 30rem) {
+  h2 { font-size: 1rem; gap: .5rem }
+  h2 span { width: 1.75rem; height: 1.75rem }
+}
+.p-message { overflow-wrap: anywhere }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
